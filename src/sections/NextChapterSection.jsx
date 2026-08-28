@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { useScrollReveal, fadeUp, staggerContainer } from '../animations'
+import { useScrollReveal, fadeUp, staggerContainer, scaleIn } from '../animations'
+import p4 from '../assets/p4.jpg'
 
 const wishes = [
   'Keep learning.',
@@ -79,6 +80,42 @@ export default function NextChapterSection() {
             You deserve so much more than this certificate. This is only one
             recognition of the impact you've already made.
           </motion.p>
+
+          {/* Certificate showcase */}
+          <motion.div
+            variants={scaleIn}
+            className="my-10 px-2 max-w-lg mx-auto"
+          >
+            <div
+              className="relative rounded-3xl overflow-hidden p-4 sm:p-5 shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
+              style={{
+                background: 'rgba(255, 255, 255, 0.92)',
+                backdropFilter: 'blur(24px)',
+                WebkitBackdropFilter: 'blur(24px)',
+                border: '1.5px solid rgba(184, 212, 232, 0.75)',
+                boxShadow:
+                  '0 20px 60px rgba(107, 174, 214, 0.24), 0 4px 16px rgba(58, 124, 165, 0.08)',
+              }}
+            >
+              {/* Certificate image */}
+              <div className="relative rounded-2xl overflow-hidden bg-slate-900 shadow-md">
+                <img
+                  src={p4}
+                  alt="Certificate of Recognition - EPSF Sphinx"
+                  className="w-full h-auto object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Certificate badge info */}
+              <div className="pt-4 pb-1 text-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-sans-custom uppercase tracking-wider font-bold bg-[#e8f4fb] text-[#3a7ca5]">
+                  <span>🏆</span>
+                  <span>Extraordinary Performance • Mandate 2025-26</span>
+                </span>
+              </div>
+            </div>
+          </motion.div>
 
           <motion.p
             variants={fadeUp}

@@ -1,8 +1,5 @@
 import { motion } from 'framer-motion'
-import { useScrollReveal, fadeUp, staggerContainer, scaleIn } from '../animations'
-import p1 from '../assets/p1.jpg'
-import p2 from '../assets/p2.jpg'
-import p3 from '../assets/p3.jpg'
+import { useScrollReveal, fadeUp, staggerContainer } from '../animations'
 
 const lessons = [
   'listening when someone needs to be heard',
@@ -12,38 +9,33 @@ const lessons = [
   'being there without making people feel like a burden',
 ]
 
-const photos = [
-  {
-    src: p1,
-    caption: 'Shared memories & team moments',
-    tag: 'EPSF Sphinx',
-    rotate: -1.5,
-  },
-  {
-    src: p2,
-    caption: 'Field work & unforgettable days',
-    tag: 'Mandate Days',
-    rotate: 1.5,
-  },
-  {
-    src: p3,
-    caption: 'Milestones achieved together',
-    tag: 'Growth',
-    rotate: -1,
-  },
-]
-
 export default function LearnedSection() {
   const { ref: headerRef, isInView: headerInView } = useScrollReveal(0.2)
   const { ref: listRef, isInView: listInView } = useScrollReveal(0.15)
-  const { ref: photosRef, isInView: photosInView } = useScrollReveal(0.15)
   const { ref: closingRef, isInView: closingInView } = useScrollReveal(0.2)
 
   return (
     <section
       id="learned"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-32 overflow-hidden bg-section-alt"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-32 overflow-hidden"
+      style={{ background: '#fdfcfa' }}
     >
+      {/* Background large subtle numeral */}
+      <div
+        className="absolute font-display select-none pointer-events-none"
+        style={{
+          fontSize: 'clamp(160px, 28vw, 280px)',
+          color: 'rgba(184,212,232,0.1)',
+          fontWeight: 700,
+          top: '20%',
+          left: '5%',
+          userSelect: 'none',
+          lineHeight: 1,
+        }}
+      >
+        03
+      </div>
+
       {/* Background orbs */}
       <div
         className="orb"
@@ -66,7 +58,7 @@ export default function LearnedSection() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-4xl mx-auto">
+      <div className="relative z-10 w-full max-w-3xl mx-auto">
         {/* Header */}
         <motion.div
           ref={headerRef}
@@ -113,7 +105,7 @@ export default function LearnedSection() {
             <motion.li
               key={i}
               variants={fadeUp}
-              className="flex items-start gap-4 group"
+              className="flex items-start gap-4 group rounded-xl p-3 transition-colors duration-200 hover:bg-white/60"
             >
               {/* Animated bullet dot */}
               <motion.span
@@ -129,7 +121,7 @@ export default function LearnedSection() {
                 }}
               >
                 <span
-                  className="block w-2 h-2 rounded-full"
+                  className="block w-2.5 h-2.5 rounded-full"
                   style={{ background: 'linear-gradient(135deg, #6baed6, #3a7ca5)' }}
                 />
               </motion.span>
@@ -143,63 +135,6 @@ export default function LearnedSection() {
             </motion.li>
           ))}
         </motion.ul>
-
-        {/* 📸 Memory Photos Showcase (p1, p2, p3) */}
-        <motion.div
-          ref={photosRef}
-          variants={staggerContainer(0.2, 0.1)}
-          initial="hidden"
-          animate={photosInView ? 'visible' : 'hidden'}
-          className="mb-16"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {photos.map((photo, i) => (
-              <motion.div
-                key={i}
-                variants={scaleIn}
-                whileHover={{
-                  scale: 1.03,
-                  rotate: 0,
-                  transition: { duration: 0.3, ease: 'easeOut' },
-                }}
-                className="group relative rounded-3xl overflow-hidden p-3 transition-shadow duration-300"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.88)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: '1.5px solid rgba(184, 212, 232, 0.65)',
-                  boxShadow: '0 12px 36px rgba(107, 174, 214, 0.16), 0 4px 12px rgba(0,0,0,0.03)',
-                  transform: `rotate(${photo.rotate}deg)`,
-                }}
-              >
-                {/* Photo image container */}
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  {/* Subtle inner gradient shadow */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-
-                {/* Caption / Tag */}
-                <div className="pt-3.5 pb-1 px-2 flex items-center justify-between text-left">
-                  <div>
-                    <span className="text-[10px] font-sans-custom uppercase tracking-wider font-bold text-[#3a7ca5]">
-                      {photo.tag}
-                    </span>
-                    <p className="font-display italic text-xs sm:text-sm text-[#4a4a4a] mt-0.5 font-medium line-clamp-1">
-                      {photo.caption}
-                    </p>
-                  </div>
-                  <span className="text-xs opacity-75">🩵</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
 
         {/* Closing line */}
         <motion.div

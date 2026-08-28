@@ -236,16 +236,8 @@ export default function EnvelopeIntro({ onOpen }) {
 
                   {/* Letter Body */}
                   <div className="py-5 sm:py-6 text-left">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1c1c1c] leading-snug">
-                      The impact you leave behind 🫆
-                    </h3>
-
-                    <p className="font-sans-custom text-sm sm:text-base text-[#4a4a4a] mt-4 leading-relaxed font-light">
-                      This is not just a message. It's a collection of moments, feelings, and lessons that changed the way I see leadership and myself.
-                    </p>
-
                     <p className="font-sans-custom text-xs sm:text-sm text-[#6baed6] mt-3 font-medium">
-                      Thank you for being the person who had the greatest impact on me throughout this journey. 🩵
+                      first of all, I want to Thank you for being the person who had the greatest impact on me throughout this journey. 🩵
                     </p>
                   </div>
 
@@ -365,14 +357,14 @@ export default function EnvelopeIntro({ onOpen }) {
                       Special Gift
                     </span>
                   </div>
-                  
+
                   <h3
                     className="font-display text-sm font-bold truncate leading-tight mt-0.5"
                     style={{ color: '#1c1c1c' }}
                   >
                     New Letter for Omar Salah 🩵
                   </h3>
-                  
+
                   <p className="text-xs font-sans-custom truncate mt-0.5" style={{ color: '#555555' }}>
                     <span className="text-[#3a7ca5] font-semibold">simply zahraa:</span> "The impact you leave behind..."
                   </p>

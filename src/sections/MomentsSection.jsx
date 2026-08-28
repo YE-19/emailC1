@@ -76,12 +76,20 @@ function MomentCard({ moment, index }) {
       </h3>
 
       {/* Body */}
-      <p
-        className="font-sans-custom text-sm sm:text-base leading-relaxed"
+      <div
+        className="font-sans-custom text-sm sm:text-base leading-relaxed flex flex-col gap-2"
         style={{ color: '#5a5a5a', fontWeight: 300 }}
       >
-        {moment.body}
-      </p>
+        {moment.body
+          .split(/(?<=\.)(?:\s+|\n+)/)
+          .map((sentence) => sentence.trim())
+          .filter(Boolean)
+          .map((sentence, idx) => (
+            <p key={idx} className="m-0">
+              {sentence}
+            </p>
+          ))}
+      </div>
 
       {/* Bottom accent line */}
       <motion.div

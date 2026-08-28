@@ -150,7 +150,7 @@ export default function HeroSection() {
             style={{ color: '#7a7a7a' }}
           >
             This is not just a message. It's a collection of moments, feelings, and
-            lessons that changed the way I see leadership and myself. Scroll to
+            lessons that changed the way the way I see everything ! <br />  Scroll to
             read. 🩵
           </motion.p>
 

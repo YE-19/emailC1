@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 const navItems = [
   { href: '#hero', label: 'Letter' },
   { href: '#remembrance', label: 'Remembrance' },
+  { href: '#mandate', label: 'Mandate' },
   { href: '#learned', label: 'Lessons' },
   { href: '#moments', label: 'Moments' },
   { href: '#dont-know', label: 'Kindness' },

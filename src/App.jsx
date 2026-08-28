@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import NavBar from './components/NavBar'
 import HeroSection from './sections/HeroSection'
 import RemembranceSection from './sections/RemembranceSection'
+import MandateSection from './sections/MandateSection'
 import LearnedSection from './sections/LearnedSection'
 import MomentsSection from './sections/MomentsSection'
 import DontKnowSection from './sections/DontKnowSection'
@@ -46,6 +47,7 @@ export default function App() {
         <main>
           <HeroSection />
           <RemembranceSection />
+          <MandateSection />
           <LearnedSection />
           <MomentsSection />
           <DontKnowSection />
